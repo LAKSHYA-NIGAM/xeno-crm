@@ -1,8 +1,8 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
-    DATABASE_URL: str
-    ANTHROPIC_API_KEY: str
+    DATABASE_URL: str = "sqlite+aiosqlite:///./xeno_crm_dev.db"
+    ANTHROPIC_API_KEY: str = "mock-anthropic-key-for-dev"
     GEMINI_API_KEY: str = ""
     CHANNEL_SERVICE_URL: str = "http://localhost:8001"
 

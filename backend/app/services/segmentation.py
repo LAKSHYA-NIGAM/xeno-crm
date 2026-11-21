@@ -4,7 +4,7 @@ Segmentation service — builds dynamic SQLAlchemy queries from rule_json.
 Used by /segments/preview, POST /segments, and campaign send to resolve audience.
 """
 import uuid
-from datetime import datetime, timedelta
+from datetime import datetime, timezone, timedelta
 from typing import Any
 
 from sqlalchemy import select, func, and_
@@ -31,7 +31,7 @@ def build_segment_query(rule_json: dict[str, Any]):
         category             – customer has ≥1 order in this category
     """
     filters = []
-    now = datetime.utcnow()
+    now = datetime.now(timezone.utc)
 
     if "last_order_days_gt" in rule_json and rule_json["last_order_days_gt"] is not None:
         cutoff = now - timedelta(days=int(rule_json["last_order_days_gt"]))
