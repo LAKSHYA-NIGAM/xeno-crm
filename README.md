@@ -1,5 +1,6 @@
 # 🚀 Xeno CRM — AI-Native Shopper Engagement Platform
 
+[![Xeno CRM CI](https://github.com/LAKSHYA-NIGAM/xeno-crm/actions/workflows/ci.yml/badge.svg)](https://github.com/LAKSHYA-NIGAM/xeno-crm/actions/workflows/ci.yml)
 [![Vercel Deployment](https://img.shields.io/badge/Vercel-Deployment-success?style=flat&logo=vercel&logoColor=white)](https://frontend-chi-snowy-71.vercel.app)
 [![Render Backend](https://img.shields.io/badge/Render-Backend-blue?style=flat&logo=render&logoColor=white)](https://xeno-crm-ry0s.onrender.com)
 [![Python Version](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-blue?logo=python&logoColor=white)](https://www.python.org/)
