@@ -68,6 +68,17 @@ Xeno CRM operates on a robust, decoupled microservice pattern ensuring optimal d
 
 ## ⚙️ Core Technical Optimizations
 
+### 4. Recursive JSON Audience Filter (`AudienceFilterEngine`)
+- Evaluates nested multi-level boolean filter trees (`AND`, `OR`, `NOT`) across customer profile attributes and nested metrics.
+- Supports comprehensive comparison operators (`gt`, `gte`, `lt`, `lte`, `eq`, `neq`, `contains`, `has_tag`).
+- Operates in-memory with zero SQL injection risk, enabling instant frontend preview filtering.
+
+### 5. Resilient Batch Campaign Dispatcher (`CampaignBatchDispatcher`)
+- Splits massive recipient lists into configurable, rate-limited chunks.
+- Implements exponential backoff retry cycles on transient network or third-party channel webhook failures.
+- Captures individual recipient delivery status and aggregate execution telemetry.
+
+
 ### 1. Batch Execution Database Performance
 To prevent database query resource locks and `ReadTimeout` exceptions when dealing with larger segments (700+ shoppers), we optimized the recipient creation pipeline:
 * **Client-Side UUID Generation**: Primary keys for `CampaignRecipient` database records are generated within application runtime using `uuid.uuid4()`.
